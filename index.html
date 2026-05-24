@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fashion Store</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+ <header class="navbar">
+
+  <h1 class="logo">FASHION HUB</h1>
+
+  <!-- Desktop Menu -->
+  <nav class="desktop-menu">
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+      <a href="#">Cart
+      <span id="cart-count-dekstop">0</span>
+      </a>
+    <a href="#">Categories</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <!-- Mobile Menu Button -->
+  <div class="menu-btn" onclick="openMenu()">
+    ☰
+  </div>
+
+</header>
+
+<!-- Mobile Drawer -->
+<div class="mobile-menu" id="mobileMenu">
+
+  <div class="close-btn" onclick="closeMenu()">
+    ✖
+  </div>
+
+  <a href="#">Home</a>
+  <a href="#">Products</a>
+  <a href="#">Categories</a>
+  <a href="#">Contact</a>
+
+</div>
+  
+  <!-- Hero Section -->
+ <!-- Hero Slider -->
+
+<section class="hero-slider">
+
+  <div class="slide active">
+
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8">
+
+    <div class="slide-content">
+
+      <h2>Wholesale Fashion Collection</h2>
+
+      <p>Latest trendy clothes at wholesale prices.</p>
+
+      <button>Shop Now</button>
+
+    </div>
+
+  </div>
+
+  <div class="slide">
+
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b">
+
+    <div class="slide-content">
+
+      <h2>New Summer Arrivals</h2>
+
+      <p>Fresh styles for your fashion store.</p>
+
+      <button>Explore</button>
+
+    </div>
+
+  </div>
+
+  <div class="slide">
+
+    <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b">
+
+    <div class="slide-content">
+
+      <h2>Best Wholesale Deals</h2>
+
+      <p>Buy more, save more.</p>
+
+      <button>View Offers</button>
+
+    </div>
+
+  </div>
+
+</section>
+<!-- Search Section -->
+
+<section class="search-section">
+
+  <input type="text" placeholder="Search products...">
+
+</section>
+<!-- Categories -->
+
+<section class="categories">
+
+  <div class="category-card">Men</div>
+
+  <div class="category-card">Women</div>
+
+  <div class="category-card">Kids</div>
+
+  <div class="category-card">Shoes</div>
+
+  <div class="category-card">Hoodies</div>
+
+  <div class="category-card">Accessories</div>
+
+</section>
+  <!-- Products -->
+  <section class="products">
+    <h2 class="section-title">Trending Products</h2>
+
+    <div class="product-container">
+      <!-- Product 1 -->
+   <div class="product-card"
+
+onclick="openProduct(
+'https://images.unsplash.com/photo-1521572267360-ee0c2909d518',
+'Oversized T-Shirt',
+'₹299 Wholesale',
+'Premium oversized t-shirt for fashion stores.','men.html'
+)">
+
+  <span class="sale-badge">SALE</span>
+
+  <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518">
+
+  <h3>Oversized T-Shirt</h3>
+
+  <p>₹299 Wholesale</p>
+
+  <button>Explore</button>
+
+</div>
+
+      <!-- Product 2 -->
+     <div class="product-card"
+
+onclick="openProduct(
+'https://images.unsplash.com/photo-1512436991641-6745cdb1723f',
+'Women Kurti',
+'₹499 Wholesale',
+'Beautiful women kurti with premium quality fabric.','women.html'
+)">
+
+  <span class="sale-badge">SALE</span>
+
+  <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+
+  <h3>Women Kurti</h3>
+
+  <p>₹499 Wholesale</p>
+
+</div>
+
+      <!-- Product 3 -->
+     <div class="product-card"
+
+onclick="openProduct(
+'https://images.unsplash.com/photo-1496747611176-843222e1e57c',
+'Stylish Jacket',
+'₹799 Wholesale',
+'Modern stylish jacket for fashion wholesale stores.','hoodie.html'
+)">
+
+  <span class="sale-badge">SALE</span>
+
+  <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c">
+
+  <h3>Stylish Jacket</h3>
+
+  <p>₹799 Wholesale</p>
+
+  <button>Explore</button>
+
+</div>
+
+    </div>
+
+  </section>
+  <!-- Product Popup -->
+
+<!-- Product Popup -->
+
+<div class="product-popup" id="productPopup">
+
+  <div class="popup-content">
+
+    <span class="close-popup" onclick="closeProduct()">
+      ✖
+    </span>
+
+    <img id="popup-img">
+
+    <h2 id="popup-title"></h2>
+
+    <p class="popup-price" id="popup-price"></p>
+
+    <p class="popup-desc" id="popup-desc"></p>
+
+<button
+onclick="goToPage()">
+  Explore
+
+</button>
+
+  </div>
+
+</div>
+<!-- Bottom Navigation -->
+
+<div class="bottom-nav">
+ 
+  <div>🏠<br>Home</div>
+
+  <div>🛍️<br>Products</div>
+
+  <div class="cart-icon">
+
+    🛒
+
+    <span id="cart-count">0</span>
+
+    <br>Cart
+
+  </div>
+
+  <div>👤<br>Profile</div>
+</div>
+<!-- COLLECTION PAGE -->
+
+<div class="collection-page" id="collectionPage">
+
+  <div class="collection-header">
+
+    <h2 id="collectionTitle">
+      Men Collection
+    </h2>
+
+    <span onclick="closeCollection()">
+      ✖
+    </span>
+
+  </div>
+
+  <div class="collection-products">
+
+    <div class="product-card">
+
+      <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518">
+
+      <h3>Oversized T-Shirt</h3>
+
+      <p>₹299 Wholesale</p>
+
+    </div>
+
+    <div class="product-card">
+
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f">
+
+      <h3>Fashion Hoodie</h3>
+
+      <p>₹599 Wholesale</p>
+
+    </div>
+
+    <div class="product-card">
+
+      <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c">
+
+      <h3>Stylish Jacket</h3>
+
+      <p>₹799 Wholesale</p>
+
+    </div>
+
+  </div>
+
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
